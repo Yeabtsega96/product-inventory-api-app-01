@@ -1,59 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Products</title>
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Products</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <h2>Product Inventory</h2>
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="add-product.html">Add Product</a></li>
+      </ul>
+    </nav>
 
-<nav class="navbar">
-  <h2>Product Inventory</h2>
-  <ul>
-    <li><a href="index.html">Dashboard</a></li>
-    <li><a href="products.html" class="active">Products</a></li>
-    <li><a href="add-product.html">Add Product</a></li>
-  </ul>
-</nav>
+    <section class="container">
+      <div class="toolbar">
+        <input type="text" placeholder="Search product..." />
+        <select>
+          <option>All Categories</option>
+          <option>Electronics</option>
+          <option>Clothing</option>
+        </select>
+      </div>
 
-<section class="container">
-  <div class="toolbar">
-    <input type="text" placeholder="Search product..." />
-    <select>
-      <option>All Categories</option>
-      <option>Electronics</option>
-      <option>Clothing</option>
-    </select>
-  </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>SKU</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="table">
+          
+        </tbody>
+      </table>
+    </section>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>SKU</th>
-        <th>Category</th>
-        <th>Price</th>
-        <th>Stock</th>
-        <th>Status</th>
-        <th>Action</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>iPhone 13</td>
-        <td>IP13-001</td>
-        <td>Electronics</td>
-        <td>$900</td>
-        <td>15</td>
-        <td><span class="badge success">In Stock</span></td>
+    <script>
+      const tableEl = document.getElementById("table");
+
+      
+      
+
+      const getProducts = async () => {
+        const endpoint = "/api/products";
+        tableEl.innerHTML = "Loading...";
+        try {
+          const res = await fetch(endpoint, {method: 'GET'});
+          const data = await res.json();
+
+          tableEl.innerHTML = "";
+          data.products.forEach((product) => {
+  
+            tableEl.innerHTML += `
+        <tr>
+        <td>${product.name}</td>
+        <td>${product.sku}</td>
+        <td>${product.category}</td>
+        <td>$${product.price}</td>
+        <td>${product.quantity}</td>
+        <td><span class="badge success">${product.status}</span></td>
         <td>
           <button class="btn">Edit</button>
           <button class="btn danger">Delete</button>
         </td>
-      </tr>
-    </tbody>
-  </table>
-</section>
+        </tr>
+        `;
+          });
+        } catch (error) {
+          console.log(error);
+          tableEl.textContent = 'OOPS - something went wrong, please try again later';
+        }
+      };
 
-</body>
+      getProducts();
+    </script>
+  </body>
 </html>

@@ -31,6 +31,7 @@ const productSchema = new mongoose.Schema({
   status: {
     type: String,
     required: true,
+    default: 'normal',
   },
   createdAt: {
     type: Date,
