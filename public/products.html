@@ -15,13 +15,14 @@
       </ul>
     </nav>
 
-    <section class="container">
+    <section id="main-container" class="container">
       <div class="toolbar">
-        <input type="text" placeholder="Search product..." />
-        <select>
-          <option>All Categories</option>
-          <option>Electronics</option>
-          <option>Clothing</option>
+        <input type="text" id="search-input" placeholder="Search product..." />
+
+        <select id="select-el">
+          <option value="all">All Categories</option>
+          <option value="electronics">Electronics</option>
+          <option value="clothing">Clothing</option>
         </select>
       </div>
 
@@ -37,50 +38,10 @@
             <th>Action</th>
           </tr>
         </thead>
-        <tbody id="table">
-          
-        </tbody>
+        <tbody id="table"></tbody>
       </table>
     </section>
 
-    <script>
-      const tableEl = document.getElementById("table");
-
-      
-      
-
-      const getProducts = async () => {
-        const endpoint = "/api/products";
-        tableEl.innerHTML = "Loading...";
-        try {
-          const res = await fetch(endpoint, {method: 'GET'});
-          const data = await res.json();
-
-          tableEl.innerHTML = "";
-          data.products.forEach((product) => {
-  
-            tableEl.innerHTML += `
-        <tr>
-        <td>${product.name}</td>
-        <td>${product.sku}</td>
-        <td>${product.category}</td>
-        <td>$${product.price}</td>
-        <td>${product.quantity}</td>
-        <td><span class="badge success">${product.status}</span></td>
-        <td>
-          <button class="btn">Edit</button>
-          <button class="btn danger">Delete</button>
-        </td>
-        </tr>
-        `;
-          });
-        } catch (error) {
-          console.log(error);
-          tableEl.textContent = 'OOPS - something went wrong, please try again later';
-        }
-      };
-
-      getProducts();
-    </script>
+    <script src="./js/products.js"></script>
   </body>
 </html>

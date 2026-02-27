@@ -55,8 +55,13 @@ body {
   margin-top: 10px;
 }
 
-.warning { border-left: 6px solid orange; }
-.danger { border-left: 6px solid red; }
+.warning { 
+   background: rgb(255, 201, 102);
+}
+.danger { 
+  background-color: rgb(252, 81, 81);
+  color: #fff
+}
 
 .container {
   padding: 30px;

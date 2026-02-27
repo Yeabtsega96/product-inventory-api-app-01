@@ -20,21 +20,54 @@
   <section class="dashboard">
     <div class="card">
       <h3>Total Products</h3>
-      <p>120</p>
+      <p id="total-product"></p>
     </div>
     <div class="card">
       <h3>In Stock</h3>
-      <p>95</p>
+      <p id="in-stock"></p>
     </div>
     <div class="card warning">
       <h3>Low Stock</h3>
-      <p>10</p>
+      <p id="low-stock"></p>
     </div>
     <div class="card danger">
       <h3>Out of Stock</h3>
-      <p>15</p>
+      <p id="out-of-stock"></p>
     </div>
   </section>
 
+
+  <script>
+    const totalProduct = document.getElementById('total-product')
+    const inStock = document.getElementById('in-stock')
+    const lowStock = document.getElementById('low-stock')
+    const outOfStock = document.getElementById('out-of-stock')
+
+        const getProducts = async () => {
+        let endpoint = `/api/products`;
+        
+        try {
+          const res = await fetch(endpoint, {method: 'GET'});
+          const data = await res.json();
+
+          totalProduct.textContent = data.count;
+
+          const stockProducts = data.products.filter(product => product.status === 'in-stock');
+          const lowStockProducts = data.products.filter(product => product.status === 'low-stock');
+          const outOfStockProducts = data.products.filter(product => product.status === 'out-of-stock');
+         
+
+          //console.log(stockProduct, lowStockProduct, outOfStockProduct)
+          inStock.textContent = stockProducts.length;
+          lowStock.textContent = lowStockProducts.length;
+          outOfStock.textContent = outOfStockProducts.length;
+        } catch (error) {
+          console.log(error);
+        }
+      };
+
+ 
+      getProducts();
+  </script>
 </body>
 </html>
